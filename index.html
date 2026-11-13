@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florida Housing Trends (2017–2025)</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Load D3.js v7 from CDN -->
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <!-- Link your custom script -->
+    <script src="main.js" defer></script>
+</head>
+<body>
+    <main>
+        <h1>Florida Housing Market Dynamics (2017–2025)</h1>
+        <p>Pre- vs. Post-COVID Home Value Trends across Major Florida Cities</p>
+        
+        <!-- The container where D3 will append the SVG chart -->
+        <div id="vis"></div>
+    </main>
+</body>
+</html>
+<main>
+    <h1>Florida Housing Market Dynamics (2017–2025)</h1>
+    <p>Pre- vs. Post-COVID Home Value Trends across Major Florida Cities</p>
+    
+    <!-- Dropdown control from Lecture 20 -->
+    <label for="city-select">Filter City: </label>
+    <select id="city-select">
+        <option value="All">All Cities</option>
+        <option value="Miami">Miami</option>
+        <option value="Orlando">Orlando</option>
+        <option value="Tampa">Tampa</option>
+        <option value="Jacksonville">Jacksonville</option>
+        <option value="Naples">Naples</option>
+    </select>
+
+    <!-- Visualization Container -->
+    <div id="vis"></div>
+</main>
+
+<main>
+    <h1>Florida Housing Market Dynamics (2017–2025)</h1>
+    <p>Pre- vs. Post-COVID Trends across Major Florida Cities</p>
+    
+    <!-- Controls Layout (Lecture 20 Patterns) -->
+    <div style="margin-bottom: 20px;">
+        <label for="metric-select">Metric: </label>
+        <select id="metric-select">
+            <option value="ZHVI">Home Value Index (ZHVI)</option>
+            <option value="ZORI">Rent Index (ZORI)</option>
+        </select>
+
+        <label for="city-select" style="margin-left: 20px;">Filter City: </label>
+        <select id="city-select">
+            <option value="All">All Cities</option>
+            <option value="Miami">Miami</option>
+            <option value="Orlando">Orlando</option>
+            <option value="Tampa">Tampa</option>
+            <option value="Jacksonville">Jacksonville</option>
+            <option value="Naples">Naples</option>
+        </select>
+    </div>
+
+    <!-- Visualization Container -->
+    <div id="vis"></div>
+</main>
