@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Before/after dumbbell - Florida Housing, Group 6</title>
+
+<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
+     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+<style>
+  body { font-family: sans-serif; margin: 24px auto; max-width: 960px; padding: 0 16px; color: #222; }
+  nav a { margin-right: 14px; color: #555; text-decoration: none; font-size: 14px; }
+  nav a.here { color: #000; font-weight: bold; border-bottom: 2px solid #2a78d6; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  p.sub { color: #555; line-height: 1.5; }
+  p.foot { color: #777; font-size: 12px; margin-top: 18px; }
+  .vega-bind { margin-top: 10px; font-size: 14px; }   /* style for the slider / dropdown */
+  .vega-bind-value { display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="visual_1_map.html">Map</a>
+  <a href="visual_2_transition.html">Transition line</a>
+  <a href="visual_2b_cities_hover.html">All cities (hover)</a>
+  <a href="visual_3_heatmap.html">Heat map</a>
+  <a href="visual_4_bar.html">Bar chart</a>
+  <a href="visual_5_dumbbell.html" class="here">Dumbbell</a>
+</nav>
+
+<h1>Before and after: average home value</h1>
+<p class="sub">Each line connects a city's pre-COVID average (light blue) to its post-COVID average (dark blue). The slider under the chart hides cities below a starting value. Hover a dot for details.</p>
+
+<!-- The chart is drawn into this div -->
+<div id="vis"></div>
+
+<p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Pre-COVID = 2017-2019 average, post-COVID = 2021-2025 average of Zillow home values, 25 largest cities. Built with Vega-Lite. Group 6.</p>
+
+<script>
+// ---- Dumbbell chart (lecture 18: layer, rule and point marks, params + filter) ----
+
+// What shows when you hover over a dot
+const tooltip = [
+  {field: "City", type: "nominal"},
+  {field: "Home_pre", type: "quantitative", title: "2017-19 avg", format: "$,.0f"},
+  {field: "Home_post", type: "quantitative", title: "2021-25 avg", format: "$,.0f"},
+  {field: "Home_change_pct", type: "quantitative", title: "% change", format: ".1f"}
+];
+
+const spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  data: {url: "FL_top25_pre_post.csv"},     // one row per city
+  width: 800,
+  height: 520,
+
+  // SLIDER (lecture 18): hide cities whose pre-COVID value is below the slider value
+  params: [{
+    name: "minValue", value: 0,
+    bind: {input: "range", min: 0, max: 350000, step: 25000, name: "Min pre-COVID value ($) "}
+  }],
+  transform: [{filter: "datum.Home_pre >= minValue"}],
+
+  // Every layer shares the same y: one row per city, sorted by post-COVID value
+  encoding: {
+    y: {field: "City", type: "nominal", title: null, sort: {field: "Home_post", order: "descending"}}
+  },
+
+  // LAYERS (lecture 18): a gray line (rule) connecting two dots (points)
+  layer: [
+    {   // the connecting line, from the pre value (x) to the post value (x2)
+      mark: {type: "rule", color: "lightgray", strokeWidth: 3},
+      encoding: {
+        x: {field: "Home_pre", type: "quantitative", title: "Average home value (ZHVI)", axis: {format: "$,.0s"}},
+        x2: {field: "Home_post"}
+      }
+    },
+    {   // pre-COVID dot (light blue)
+      mark: {type: "point", filled: true, size: 100, opacity: 1},
+      encoding: {
+        x: {field: "Home_pre", type: "quantitative"},
+        // "datum" gives every dot in this layer the same label so the legend can show it
+        color: {
+          datum: "Pre-COVID (2017-19)", type: "nominal",
+          scale: {domain: ["Pre-COVID (2017-19)", "Post-COVID (2021-25)"], range: ["#86b6ef", "#1c5cab"]},
+          legend: {title: null, orient: "top", labelLimit: 300}
+        },
+        tooltip: tooltip
+      }
+    },
+    {   // post-COVID dot (dark blue)
+      mark: {type: "point", filled: true, size: 100, opacity: 1},
+      encoding: {
+        x: {field: "Home_post", type: "quantitative"},
+        color: {datum: "Post-COVID (2021-25)", type: "nominal"},
+        tooltip: tooltip
+      }
+    }
+  ]
+};
+
+// Draw the chart in the div above. (actions:false hides the "..." export menu)
+vegaEmbed("#vis", spec, {actions: false});
+</script>
+</body>
+</html>

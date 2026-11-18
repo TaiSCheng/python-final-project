@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>All cities (hover) - Florida Housing, Group 6</title>
+
+<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
+     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+<style>
+  body { font-family: sans-serif; margin: 24px auto; max-width: 960px; padding: 0 16px; color: #222; }
+  nav a { margin-right: 14px; color: #555; text-decoration: none; font-size: 14px; }
+  nav a.here { color: #000; font-weight: bold; border-bottom: 2px solid #2a78d6; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  p.sub { color: #555; line-height: 1.5; }
+  p.foot { color: #777; font-size: 12px; margin-top: 18px; }
+  .vega-bind { margin-top: 10px; font-size: 14px; }   /* style for the slider / dropdown */
+  .vega-bind-value { display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="visual_1_map.html">Map</a>
+  <a href="visual_2_transition.html">Transition line</a>
+  <a href="visual_2b_cities_hover.html" class="here">All cities (hover)</a>
+  <a href="visual_3_heatmap.html">Heat map</a>
+  <a href="visual_4_bar.html">Bar chart</a>
+  <a href="visual_5_dumbbell.html">Dumbbell</a>
+</nav>
+
+<h1>All 25 cities at once: hover to highlight</h1>
+<p class="sub">Every gray line is one of the 25 largest Florida cities, indexed to 2019 Q4 = 100. Move your mouse over a line to highlight that city and see its name and values. The dark dashed line is the Florida average. Switch between home values and rents with the dropdown under the chart.</p>
+
+<!-- The chart is drawn into this div -->
+<div id="vis"></div>
+
+<p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Index = each quarter's value divided by the 2019 Q4 value, times 100. Rent data exists for fewer cities, so fewer lines appear in the rent view. Built with Vega-Lite. Group 6.</p>
+
+<script>
+// ---- All-cities line chart with hover highlight (lecture 18: line, layer, params + bind; lecture 19: hover selection) ----
+
+const florida = "Florida (avg of 25 largest cities)";
+
+const spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  data: {url: "FL_transition_index.csv"},    // columns: City, Quarter, Series, Index, Date
+  width: 760,                                 // a little narrower so there is room for the city label on the right
+  height: 460,
+  padding: {right: 150},
+
+  // DROPDOWN (lecture 18): choose which measure to draw, then FILTER to it
+  params: [{name: "series", value: "Home value", bind: {input: "select", options: ["Home value", "Rent"], name: "Show: "}}],
+  transform: [{filter: "datum.Series == series"}],
+
+  layer: [
+    {   // LAYER 1: one line per city. "detail" draws a separate line for each City without adding a legend.
+      transform: [{filter: "datum.City != '" + florida + "'"}],
+      mark: {type: "line"},
+      encoding: {
+        x: {field: "Date", type: "temporal", title: null, axis: {format: "%Y"}},
+        y: {field: "Index", type: "quantitative", title: "Index, 2019 Q4 = 100", scale: {zero: false}},
+        detail: {field: "City", type: "nominal"},
+        // HOVER HIGHLIGHT (lecture 19): the hovered city gets color, a thicker line, and full opacity.
+        // empty: false means "if nothing is hovered, highlight nothing" (lecture 19, airport map example)
+        color: {
+          condition: {param: "hover", empty: false, field: "Series", type: "nominal",
+                      scale: {domain: ["Home value", "Rent"], range: ["#2a78d6", "#eb6834"]}, legend: null},
+          value: "#c8c8c8"
+        },
+        strokeWidth: {condition: {param: "hover", empty: false, value: 3.5}, value: 1.2},
+        opacity: {condition: {param: "hover", empty: false, value: 1}, value: 0.7}
+      }
+    },
+    {   // LAYER 2: the Florida average, always visible as a dark dashed line
+      transform: [{filter: "datum.City == '" + florida + "'"}],
+      mark: {type: "line", color: "#333333", strokeDash: [6, 4], strokeWidth: 2},
+      encoding: {
+        x: {field: "Date", type: "temporal"},
+        y: {field: "Index", type: "quantitative"}
+      }
+    },
+    {   // LAYER 3: invisible points on every city's line. They catch the mouse and carry the tooltip.
+      // HOVER PARAM (lecture 19): select the hovered city on mouseover, clear on mouseout
+      params: [{name: "hover", select: {type: "point", fields: ["City"], on: "mouseover", clear: "mouseout"}}],
+      transform: [{filter: "datum.City != '" + florida + "'"}],
+      mark: {type: "point", filled: true, size: 80, opacity: 0},
+      encoding: {
+        x: {field: "Date", type: "temporal"},
+        y: {field: "Index", type: "quantitative"},
+        tooltip: [
+          {field: "City", type: "nominal"},
+          {field: "Quarter", type: "nominal"},
+          {field: "Index", type: "quantitative", title: "Index (2019 Q4 = 100)", format: ".1f"}
+        ]
+      }
+    },
+    {   // LAYER 4: the hovered city's name at the right end of its line
+      // FILTER with a param (lecture 19): keep only the hovered city, and only its last quarter
+      transform: [{filter: {param: "hover", empty: false}}, {filter: "datum.Quarter == '2026Q3'"}],
+      mark: {type: "text", align: "left", dx: 6, fontWeight: "bold", fontSize: 12},
+      encoding: {
+        x: {field: "Date", type: "temporal"},
+        y: {field: "Index", type: "quantitative"},
+        text: {field: "City"}
+      }
+    }
+  ]
+};
+
+// Draw the chart in the div above. (actions:false hides the "..." export menu)
+vegaEmbed("#vis", spec, {actions: false});
+</script>
+</body>
+</html>

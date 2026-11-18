@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Growth bar chart - Florida Housing, Group 6</title>
+
+<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
+     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+<style>
+  body { font-family: sans-serif; margin: 24px auto; max-width: 960px; padding: 0 16px; color: #222; }
+  nav a { margin-right: 14px; color: #555; text-decoration: none; font-size: 14px; }
+  nav a.here { color: #000; font-weight: bold; border-bottom: 2px solid #2a78d6; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  p.sub { color: #555; line-height: 1.5; }
+  p.foot { color: #777; font-size: 12px; margin-top: 18px; }
+  .vega-bind { margin-top: 10px; font-size: 14px; }   /* style for the slider / dropdown */
+  .vega-bind-value { display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="visual_1_map.html">Map</a>
+  <a href="visual_2_transition.html">Transition line</a>
+  <a href="visual_2b_cities_hover.html">All cities (hover)</a>
+  <a href="visual_3_heatmap.html">Heat map</a>
+  <a href="visual_4_bar.html" class="here">Bar chart</a>
+  <a href="visual_5_dumbbell.html">Dumbbell</a>
+</nav>
+
+<h1>Growth after COVID, by city</h1>
+<p class="sub">Percent change from the 2017-2019 average to the 2021-2025 average, 25 largest cities. Switch between home values and rents with the dropdown under the chart. Hover a bar for details.</p>
+
+<!-- The chart is drawn into this div -->
+<div id="vis"></div>
+
+<p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Pre-COVID = 2017-2019 average, post-COVID = 2021-2025 average. 25 largest cities by Zillow size rank. Rent is missing for cities without ZORI data. Built with Vega-Lite. Group 6.</p>
+
+<script>
+// ---- Bar chart (lecture 18: bar mark, params + bind, calculate, filter) ----
+
+const spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  data: {url: "FL_top25_pre_post.csv"},     // one row per city
+  width: 800,
+  height: 520,
+
+  // DROPDOWN (lecture 18): "metric" holds the NAME of the column to chart
+  params: [{
+    name: "metric",
+    value: "Home_change_pct",
+    bind: {
+      input: "select", name: "Show: ",
+      options: ["Home_change_pct", "Rent_change_pct"],
+      labels: ["Home value change (ZHVI)", "Rent change (ZORI)"]
+    }
+  }],
+
+  transform: [
+    {calculate: "datum[metric]", as: "change"},   // CALCULATE: copy the chosen column into "change"
+    {filter: "isValid(datum.change)"}             // FILTER: drop cities with no rent data
+  ],
+
+  mark: {type: "bar", color: "#2a78d6"},
+
+  encoding: {
+    y: {field: "City", type: "nominal", sort: "-x", title: null},   // longest bar on top
+    x: {field: "change", type: "quantitative", title: "% change, pre-COVID to post-COVID average"},
+    tooltip: [
+      {field: "City", type: "nominal"},
+      {field: "County", type: "nominal"},
+      {field: "change", type: "quantitative", title: "% change", format: ".1f"},
+      {field: "Home_pre", type: "quantitative", title: "Avg home value 2017-19", format: "$,.0f"},
+      {field: "Home_post", type: "quantitative", title: "Avg home value 2021-25", format: "$,.0f"},
+      {field: "Rent_pre", type: "quantitative", title: "Avg rent 2017-19", format: "$,.0f"},
+      {field: "Rent_post", type: "quantitative", title: "Avg rent 2021-25", format: "$,.0f"}
+    ]
+  }
+};
+
+// Draw the chart in the div above. (actions:false hides the "..." export menu)
+vegaEmbed("#vis", spec, {actions: false});
+</script>
+</body>
+</html>

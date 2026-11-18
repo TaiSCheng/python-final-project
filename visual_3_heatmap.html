@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Growth heat map - Florida Housing, Group 6</title>
+
+<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
+     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
+<script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
+
+<style>
+  body { font-family: sans-serif; margin: 24px auto; max-width: 960px; padding: 0 16px; color: #222; }
+  nav a { margin-right: 14px; color: #555; text-decoration: none; font-size: 14px; }
+  nav a.here { color: #000; font-weight: bold; border-bottom: 2px solid #2a78d6; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  p.sub { color: #555; line-height: 1.5; }
+  p.foot { color: #777; font-size: 12px; margin-top: 18px; }
+  .vega-bind { margin-top: 10px; font-size: 14px; }   /* style for the slider / dropdown */
+  .vega-bind-value { display: none; }
+</style>
+</head>
+<body>
+<nav>
+  <a href="visual_1_map.html">Map</a>
+  <a href="visual_2_transition.html">Transition line</a>
+  <a href="visual_2b_cities_hover.html">All cities (hover)</a>
+  <a href="visual_3_heatmap.html" class="here">Heat map</a>
+  <a href="visual_4_bar.html">Bar chart</a>
+  <a href="visual_5_dumbbell.html">Dumbbell</a>
+</nav>
+
+<h1>Year-over-year home value growth by city and quarter</h1>
+<p class="sub">Red = values rising faster than a year earlier, blue = falling, yellow = near flat. The 2021-2022 surge and the later cooling show up as a band across almost every city. Hover a cell for details.</p>
+
+<!-- The chart is drawn into this div -->
+<div id="vis"></div>
+
+<p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Quarterly year-over-year growth of Zillow home values for the 25 largest Florida cities. Built with Vega-Lite. Group 6.</p>
+
+<script>
+// ---- Heat map (lecture 19: rect mark, color schemes, tooltip) ----
+
+const spec = {
+  "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
+  data: {url: "FL_heatmap_top25.csv"},      // columns: City, Quarter, HomeValue_YoY_pct, HomeValue
+  width: 860,
+  height: 470,
+
+  mark: {type: "rect", stroke: "white", strokeWidth: 1},   // one rectangle per city per quarter
+
+  encoding: {
+    x: {field: "Quarter", type: "ordinal", title: null, axis: {labelAngle: -90, labelFontSize: 9}},
+
+    // sort the cities so the fastest-growing are at the top (aggregate "mean", lecture 18)
+    y: {field: "City", type: "nominal", title: null,
+        sort: {field: "HomeValue_YoY_pct", op: "mean", order: "descending"}},
+
+    // COLOR (lecture 19): the "redyellowblue" scheme. reverse makes red = high growth.
+    // domainMid: 0 puts the middle color at zero growth.
+    color: {
+      field: "HomeValue_YoY_pct", type: "quantitative",
+      scale: {scheme: "redyellowblue", reverse: true, domain: [-10, 35], domainMid: 0, clamp: true},
+      legend: {title: "YoY growth %"}
+    },
+
+    tooltip: [
+      {field: "City", type: "nominal"},
+      {field: "Quarter", type: "nominal"},
+      {field: "HomeValue_YoY_pct", type: "quantitative", title: "YoY growth %", format: ".1f"},
+      {field: "HomeValue", type: "quantitative", title: "Home value", format: "$,.0f"}
+    ]
+  }
+};
+
+// Draw the chart in the div above. (actions:false hides the "..." export menu)
+vegaEmbed("#vis", spec, {actions: false});
+</script>
+</body>
+</html>
