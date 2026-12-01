@@ -11,7 +11,8 @@ Source: Zillow Research public data (ZHVI home value index, ZORI observed rent i
 | `FL_ZORI_2017_onwards.csv` | Cleaned monthly rents (long format) |
 | `FL_quarterly_master.csv` | Quarterly master dataset, one row per city per quarter (see columns below) |
 | `FL_city_pre_post_summary.csv` | One row per city: average value and rent before vs. after COVID, with % change |
-| `build_master_quarterly.py` | Script that builds the two files above from the cleaned monthly CSVs |
+| `clean_zillow_data.py` | Step 1: cleans the raw Zillow files into the two cleaned monthly CSVs above |
+| `build_master_quarterly.py` | Step 2: builds the two quarterly files above from the cleaned monthly CSVs |
 | `build_dashboard_data.py` | Script that builds the small chart data files used by the visual pages (see Visuals) |
 
 ### COVID periods
@@ -28,7 +29,17 @@ Missing values are left blank (NaN), never filled with 0. Only about 300 of the 
 ### `FL_city_pre_post_summary.csv` columns
 `region_id`, `City`, `County`, `Home_pre`, `Home_post`, `Home_change_pct`, `Rent_pre`, `Rent_post`, `Rent_change_pct` (pre = 2017-2019 average, post = 2021-2025 average).
 
-### Rebuild the quarterly files
+### Rebuild everything from the raw data
+The raw Zillow files are not in this repo (the home value file is about 94 MB). Download the city-level ZHVI and ZORI files from Zillow Research (zillow.com/research/data) and put them in the same folder as the scripts, then run them in order:
+
+    pip install pandas
+    python clean_zillow_data.py
+    python build_master_quarterly.py
+    python build_dashboard_data.py
+
+`clean_zillow_data.py` keeps Florida only, turns the monthly columns into rows (`melt`), keeps 2017 onward, and drops rows with no value. Running it reproduces the two cleaned CSVs in this repo exactly.
+
+### Rebuild only the quarterly files
     pip install pandas
     python build_master_quarterly.py
 Run it in the folder that holds the two cleaned monthly CSVs. Uses pandas only (`merge`, `to_period('Q')`, `groupby().agg()`, `pct_change`, `cut`).
@@ -85,4 +96,4 @@ The page must be opened through the server. Double-clicking `index.html` won't l
 Tai Cheng - data cleaning; Muhammad Mohsin - analysis and features; Julianna Walas - interactive visuals; Jacob Buckner - geographic/regional analysis; Ryen Van - repo and README; Hayden Jose - video.
 
 ## AI assistance disclosure
-The quarterly dataset script (`build_master_quarterly.py`), the dashboard data script (`build_dashboard_data.py`), and the five Vega-Lite visual pages (`visual_*.html`) were written with help from Claude (Anthropic) and reviewed by the team. 
+The cleaning script (`clean_zillow_data.py`) is the team's original cleaning code, tidied and commented with help from Claude (Anthropic). The quarterly dataset script (`build_master_quarterly.py`), the dashboard data script (`build_dashboard_data.py`), and the five Vega-Lite visual pages (`visual_*.html`) were written with help from Claude (Anthropic) and reviewed by the team. 
