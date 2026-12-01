@@ -1,7 +1,6 @@
 """Build the small data files used by dashboard.html.
 Input : FL_quarterly_master.csv, FL_city_pre_post_summary.csv, FL_ZHVI_2017_onwards.csv
 Output: FL_top25_pre_post.csv, FL_county_quarterly.csv, FL_heatmap_top25.csv, FL_transition_index.csv
-Course methods only: pandas merge/groupby/agg/pivot/pct_change (L10, L12, L14, L15).
 """
 import pandas as pd
 

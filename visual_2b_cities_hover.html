@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>All cities (hover) - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,7 +39,7 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Index = each quarter's value divided by the 2019 Q4 value, times 100. Rent data exists for fewer cities, so fewer lines appear in the rent view. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- All-cities line chart with hover highlight (lecture 18: line, layer, params + bind; lecture 19: hover selection) ----
+// ---- All-cities line chart with hover highlight ----
 
 const florida = "Florida (avg of 25 largest cities)";
 
@@ -51,20 +50,20 @@ const spec = {
   height: 460,
   padding: {right: 150},
 
-  // DROPDOWN (lecture 18): choose which measure to draw, then FILTER to it
+  // Dropdown: choose which measure to draw, then filter to it
   params: [{name: "series", value: "Home value", bind: {input: "select", options: ["Home value", "Rent"], name: "Show: "}}],
   transform: [{filter: "datum.Series == series"}],
 
   layer: [
-    {   // LAYER 1: one line per city. "detail" draws a separate line for each City without adding a legend.
+    {   // Layer 1: one line per city. "detail" draws a separate line for each City without adding a legend.
       transform: [{filter: "datum.City != '" + florida + "'"}],
       mark: {type: "line"},
       encoding: {
         x: {field: "Date", type: "temporal", title: null, axis: {format: "%Y"}},
         y: {field: "Index", type: "quantitative", title: "Index, 2019 Q4 = 100", scale: {zero: false}},
         detail: {field: "City", type: "nominal"},
-        // HOVER HIGHLIGHT (lecture 19): the hovered city gets color, a thicker line, and full opacity.
-        // empty: false means "if nothing is hovered, highlight nothing" (lecture 19, airport map example)
+        // Hover highlight: the hovered city gets color, a thicker line, and full opacity.
+        // empty: false means "if nothing is hovered, highlight nothing"
         color: {
           condition: {param: "hover", empty: false, field: "Series", type: "nominal",
                       scale: {domain: ["Home value", "Rent"], range: ["#2a78d6", "#eb6834"]}, legend: null},
@@ -74,7 +73,7 @@ const spec = {
         opacity: {condition: {param: "hover", empty: false, value: 1}, value: 0.7}
       }
     },
-    {   // LAYER 2: the Florida average, always visible as a dark dashed line
+    {   // Layer 2: the Florida average, always visible as a dark dashed line
       transform: [{filter: "datum.City == '" + florida + "'"}],
       mark: {type: "line", color: "#333333", strokeDash: [6, 4], strokeWidth: 2},
       encoding: {
@@ -82,8 +81,8 @@ const spec = {
         y: {field: "Index", type: "quantitative"}
       }
     },
-    {   // LAYER 3: invisible points on every city's line. They catch the mouse and carry the tooltip.
-      // HOVER PARAM (lecture 19): select the hovered city on mouseover, clear on mouseout
+    {   // Layer 3: invisible points on every city's line. They catch the mouse and carry the tooltip.
+      // Hover param: select the hovered city on mouseover, clear on mouseout
       params: [{name: "hover", select: {type: "point", fields: ["City"], on: "mouseover", clear: "mouseout"}}],
       transform: [{filter: "datum.City != '" + florida + "'"}],
       mark: {type: "point", filled: true, size: 80, opacity: 0},
@@ -97,8 +96,8 @@ const spec = {
         ]
       }
     },
-    {   // LAYER 4: the hovered city's name at the right end of its line
-      // FILTER with a param (lecture 19): keep only the hovered city, and only its last quarter
+    {   // Layer 4: the hovered city's name at the right end of its line
+      // Filter with a param: keep only the hovered city, and only its last quarter
       transform: [{filter: {param: "hover", empty: false}}, {filter: "datum.Quarter == '2026Q3'"}],
       mark: {type: "text", align: "left", dx: 6, fontWeight: "bold", fontSize: 12},
       encoding: {

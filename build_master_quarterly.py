@@ -1,5 +1,4 @@
 """Build the quarterly master dataset for the Florida housing project.
-Uses only course methods: pandas merge, to_period('Q'), groupby/agg, pct_change, cut (L10, L12, L14, L15).
 Run from the folder holding FL_ZHVI_2017_onwards.csv and FL_ZORI_2017_onwards.csv.
 """
 import numpy as np
@@ -14,7 +13,7 @@ monthly = pd.merge(
     on=keys, how="outer"            # outer keeps cities that have only one of the two series
 )
 
-# Quarter label like 2018Q2 (L15 to_period)
+# Quarter label like 2018Q2
 monthly["Quarter"] = monthly["Date"].dt.to_period("Q").astype(str)
 monthly["Year"] = monthly["Date"].dt.year
 
@@ -34,7 +33,7 @@ q["Covid_Period"] = pd.cut(
     labels=["Pre-COVID", "Transition", "Post-COVID", "2026 (partial year)"]
 )
 
-# Growth rates within each city (L15 pct_change)
+# Growth rates within each city
 q = q.sort_values(["RegionID", "Quarter"]).reset_index(drop=True)
 grp = q.groupby("RegionID")
 q["HomeValue_growth_pct"] = grp["HomeValue"].pct_change(fill_method=None) * 100

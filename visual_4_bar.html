@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Growth bar chart - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,7 +39,7 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Pre-COVID = 2017-2019 average, post-COVID = 2021-2025 average. 25 largest cities by Zillow size rank. Rent is missing for cities without ZORI data. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- Bar chart (lecture 18: bar mark, params + bind, calculate, filter) ----
+// ---- Bar chart ----
 
 const spec = {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
@@ -48,7 +47,7 @@ const spec = {
   width: 800,
   height: 520,
 
-  // DROPDOWN (lecture 18): "metric" holds the NAME of the column to chart
+  // Dropdown: "metric" holds the name of the column to chart
   params: [{
     name: "metric",
     value: "Home_change_pct",
@@ -60,8 +59,8 @@ const spec = {
   }],
 
   transform: [
-    {calculate: "datum[metric]", as: "change"},   // CALCULATE: copy the chosen column into "change"
-    {filter: "isValid(datum.change)"}             // FILTER: drop cities with no rent data
+    {calculate: "datum[metric]", as: "change"},   // calculate: copy the chosen column into "change"
+    {filter: "isValid(datum.change)"}             // filter: drop cities with no rent data
   ],
 
   mark: {type: "bar", color: "#2a78d6"},

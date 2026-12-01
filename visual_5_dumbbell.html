@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Before/after dumbbell - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,7 +39,7 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Pre-COVID = 2017-2019 average, post-COVID = 2021-2025 average of Zillow home values, 25 largest cities. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- Dumbbell chart (lecture 18: layer, rule and point marks, params + filter) ----
+// ---- Dumbbell chart ----
 
 // What shows when you hover over a dot
 const tooltip = [
@@ -56,7 +55,7 @@ const spec = {
   width: 800,
   height: 520,
 
-  // SLIDER (lecture 18): hide cities whose pre-COVID value is below the slider value
+  // Slider: hide cities whose pre-COVID value is below the slider value
   params: [{
     name: "minValue", value: 0,
     bind: {input: "range", min: 0, max: 350000, step: 25000, name: "Min pre-COVID value ($) "}
@@ -68,7 +67,7 @@ const spec = {
     y: {field: "City", type: "nominal", title: null, sort: {field: "Home_post", order: "descending"}}
   },
 
-  // LAYERS (lecture 18): a gray line (rule) connecting two dots (points)
+  // Layers: a gray line (rule) connecting two dots (points)
   layer: [
     {   // the connecting line, from the pre value (x) to the post value (x2)
       mark: {type: "rule", color: "lightgray", strokeWidth: 3},

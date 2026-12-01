@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Florida county map - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,9 +39,9 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. County values are the equal-weight average of the cities Zillow lists in each county, not an official county index. The darkest shade means $700k or more. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- Florida county map (lectures 18 and 19: geoshape, lookup, params, layer) ----
+// ---- Florida county map ----
 
-// County shapes. This is the same US map file used in lecture 19.
+// County shapes (from the standard US map file).
 // Each county has an "id" that is its FIPS code. Florida counties are 12001 to 12133.
 const countyShapes = {
   url: "https://vega.github.io/vega-datasets/data/us-10m.json",
@@ -54,18 +53,18 @@ const spec = {
   width: 800,
   height: 520,
 
-  // SLIDER (lecture 18, params + bind): "qi" is the quarter number, 0 = 2017Q1 ... 38 = 2026Q3
+  // Slider: "qi" is the quarter number, 0 = 2017Q1 ... 38 = 2026Q3
   params: [{
     name: "qi",
     value: 0,
     bind: {input: "range", min: 0, max: 38, step: 1, name: "Quarter "}
   }],
 
-  // Map projection (lecture 19). Vega-Lite zooms it to fit the shapes automatically.
+  // Map projection. Vega-Lite zooms it to fit the shapes automatically.
   projection: {type: "mercator"},
 
-  // LAYER 1: all Florida counties in light gray, so counties with no data still show up.
-  // LAYER 2: the colored counties.  LAYER 3: the big quarter label in the corner.
+  // Layer 1: all Florida counties in light gray, so counties with no data still show up.
+  // Layer 2: the colored counties. Layer 3: the big quarter label in the corner.
   layer: [
     {
       data: countyShapes,
@@ -76,7 +75,7 @@ const spec = {
       data: {url: "FL_county_quarterly.csv"},     // one row per county per quarter
       transform: [
         {filter: "datum.qidx == qi"},             // keep only the quarter the slider is on
-        // LOOKUP (lecture 19): attach each county's shape to its row using the FIPS code
+        // Lookup: attach each county's shape to its row using the FIPS code
         {lookup: "fips", from: {data: countyShapes, key: "id"}, as: "geo"}
       ],
       mark: {type: "geoshape", stroke: "white", strokeWidth: 0.6},
@@ -100,7 +99,7 @@ const spec = {
       }
     },
     {
-      // One-row dataset; CALCULATE (lecture 19) builds a label like "2023Q4" from the slider value
+      // One-row dataset; calculate builds a label like "2023Q4" from the slider value
       data: {values: [{}]},
       transform: [{calculate: "(2017 + floor(qi / 4)) + 'Q' + (qi % 4 + 1)", as: "label"}],
       mark: {type: "text", x: "width", y: 24, dx: -8, align: "right", fontSize: 26, fontWeight: "bold"},

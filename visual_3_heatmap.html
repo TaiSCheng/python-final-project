@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Growth heat map - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,7 +39,7 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Quarterly year-over-year growth of Zillow home values for the 25 largest Florida cities. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- Heat map (lecture 19: rect mark, color schemes, tooltip) ----
+// ---- Heat map ----
 
 const spec = {
   "$schema": "https://vega.github.io/schema/vega-lite/v6.json",
@@ -53,11 +52,11 @@ const spec = {
   encoding: {
     x: {field: "Quarter", type: "ordinal", title: null, axis: {labelAngle: -90, labelFontSize: 9}},
 
-    // sort the cities so the fastest-growing are at the top (aggregate "mean", lecture 18)
+    // sort the cities so the fastest-growing are at the top
     y: {field: "City", type: "nominal", title: null,
         sort: {field: "HomeValue_YoY_pct", op: "mean", order: "descending"}},
 
-    // COLOR (lecture 19): the "redyellowblue" scheme. reverse makes red = high growth.
+    // Color: the "redyellowblue" scheme. reverse makes red = high growth.
     // domainMid: 0 puts the middle color at zero growth.
     color: {
       field: "HomeValue_YoY_pct", type: "quantitative",

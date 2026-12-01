@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <title>Transition line chart - Florida Housing, Group 6</title>
 
-<!-- Libraries: Vega, Vega-Lite, and Vega-Embed (Vega-Embed draws a Vega-Lite spec inside a <div>).
-     Vega-Lite is covered in lectures 18-19; Vega-Embed is the library named in lecture 20. -->
+<!-- Libraries: Vega, Vega-Lite and Vega-Embed (Vega-Embed draws the chart in the page) -->
 <script src="https://cdn.jsdelivr.net/npm/vega@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-lite@6"></script>
 <script src="https://cdn.jsdelivr.net/npm/vega-embed@7"></script>
@@ -40,7 +39,7 @@
 <p class="foot">Data: Zillow Research (ZHVI home values, ZORI rents), Florida cities, 2017 to Sept 2026. Index = each quarter's value divided by the 2019 Q4 value, times 100. The Florida line averages the indexes of the 25 largest cities. Rent data exists for fewer cities. Built with Vega-Lite. Group 6.</p>
 
 <script>
-// ---- Transition line chart (lecture 18: line mark, layer, rule, params + filter; lecture 19: hover selection) ----
+// ---- Transition line chart ----
 
 // Dropdown choices. The first one is the default.
 const cities = ["Florida (avg of 25 largest cities)", "Jacksonville", "Orlando", "Miami", "Tampa", "Naples",
@@ -62,11 +61,11 @@ const spec = {
   width: 800,
   height: 440,
 
-  // DROPDOWN (lecture 18, params + bind) and FILTER: show only the chosen city
+  // Dropdown and filter: show only the chosen city
   params: [{name: "city", value: cities[0], bind: {input: "select", options: cities, name: "City: "}}],
   transform: [{filter: "datum.City == city"}],
 
-  // LAYERS (lecture 18): shaded 2020 box, a label, a dashed line at 100, the two lines, hover points
+  // Layers: shaded 2020 box, a label, a dashed line at 100, the two lines, hover points
   layer: [
     {   // shaded box for 2020, the "transition" year
       data: {values: [{start: "2020-01-01", end: "2021-01-01"}]},
@@ -78,7 +77,7 @@ const spec = {
       mark: {type: "text", align: "left", dx: 5, dy: -6, baseline: "bottom", fontSize: 11, y: "height"},
       encoding: {x: {field: "start", type: "temporal"}, text: {field: "label"}}
     },
-    {   // dashed RULE at 100 (the level in 2019 Q4)
+    {   // dashed line at 100 (the level in 2019 Q4)
       data: {values: [{y: 100}]},
       mark: {type: "rule", strokeDash: [4, 4], color: "gray"},
       encoding: {y: {field: "y", type: "quantitative"}}
@@ -86,7 +85,7 @@ const spec = {
     {   // the two lines: home value (blue) and rent (orange)
       mark: {type: "line", strokeWidth: 2.2},
       encoding: {
-        // HOVER HIGHLIGHT (lecture 19): when your mouse is on one line, the other one fades.
+        // Hover highlight: when your mouse is on one line, the other one fades.
         // "hover" is defined in the invisible-points layer below. With nothing hovered, both stay solid.
         opacity: {condition: {param: "hover", value: 1}, value: 0.25},
         x: {field: "Date", type: "temporal", title: null, axis: {format: "%Y"}},
@@ -99,7 +98,7 @@ const spec = {
       }
     },
     {   // invisible points that make hovering easier (they carry the tooltip and the hover selection)
-      // HOVER PARAM (lecture 19): selects the hovered series on mouseover and clears it on mouseout
+      // Hover param: selects the hovered series on mouseover and clears it on mouseout
       params: [{name: "hover", select: {type: "point", fields: ["Series"], on: "mouseover", clear: "mouseout"}}],
       mark: {type: "point", filled: true, size: 70, opacity: 0},
       encoding: {
