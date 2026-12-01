@@ -95,5 +95,5 @@ The page must be opened through the server. Double-clicking `index.html` won't l
 ## Team (Group 6)
 Tai Cheng - data cleaning; Muhammad Mohsin - analysis and features; Julianna Walas - interactive visuals; Jacob Buckner - geographic/regional analysis; Ryen Van - repo and README; Hayden Jose - video.
 
-## AI assistance disclosure
-The cleaning script (`clean_zillow_data.py`) is the team's original cleaning code, tidied and commented with help from Claude (Anthropic). The quarterly dataset script (`build_master_quarterly.py`), the dashboard data script (`build_dashboard_data.py`), and the five Vega-Lite visual pages (`visual_*.html`) were written with help from Claude (Anthropic) and reviewed by the team. 
+## AI assistance
+Claude (Anthropic) helped with coding assistance and refinement of the scripts and visual pages. The team reviewed and tested the results.
