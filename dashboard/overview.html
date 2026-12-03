@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body {
+            background: #080B18;
+            color: #E5E7EB;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 25px 5px;
+            line-height: 1.6;
+        }
+
+        .section {
+            color: #C4B5FD;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .stats {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 60px;
+            padding: 15px 0;
+        }
+
+        .stat {
+            min-width: 150px;
+        }
+
+        .number {
+            font-size: 38px;
+            margin: 0;
+        }
+
+        .description {
+            color: #A5A2B8;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .note {
+            color: #A5A2B8;
+            font-size: 12px;
+        }
+
+        hr {
+            border: none;
+            border-top: 1px solid #30334A;
+            margin: 25px 0;
+        }
+
+        .columns {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        h3 {
+            color: #C4B5FD;
+            font-size: 16px;
+            font-weight: normal;
+        }
+
+        p, li {
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p class="section">01 / MARKET SUMMARY</p>
+
+    <div class="stats">
+        <div class="stat">
+            <p class="number">61.25%</p>
+            <p class="description">Mean home value growth</p>
+        </div>
+
+        <div class="stat">
+            <p class="number">48.57%</p>
+            <p class="description">Mean rental growth</p>
+        </div>
+
+        <div class="stat">
+            <p class="number">130</p>
+            <p class="description">Matched cities</p>
+        </div>
+    </div>
+
+    <p class="note">
+        Pre/post-COVID comparison of cities with both
+        home value and rental growth data available.
+    </p>
+
+    <hr>
+
+    <div class="columns">
+
+        <div class="column">
+            <h3>Research Objective</h3>
+
+            <p>
+                Examine how Florida's housing market changed
+                after COVID-19 and compare the growth of home
+                values and rental prices across different areas.
+            </p>
+
+            <h3>Research Questions</h3>
+
+            <ol>
+                <li>Which areas experienced the largest housing growth?</li>
+                <li>How did growth patterns change after COVID-19?</li>
+                <li>Did home values and rents grow at similar rates?</li>
+            </ol>
+        </div>
+
+        <div class="column">
+            <h3>Dataset</h3>
+
+            <p>
+                Source: Zillow Research<br>
+                Home values: ZHVI<br>
+                Rental prices: ZORI<br>
+                Frequency: Quarterly<br>
+                Region: Florida cities and counties<br>
+                Period: 2017 - September 2026
+            </p>
+
+            <h3>Data Preparation</h3>
+
+            <p>
+                Florida data was filtered from the original Zillow
+                datasets and organized into quarterly observations.
+                Missing values, duplicate rows and growth statistics
+                were examined before visualization.
+            </p>
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="section">02 / LIMITATIONS</p>
+
+    <p>
+        Rental data is not available for every city.
+        County statistics represent available city-level averages.
+        Data for 2026 only includes the first three quarters.
+    </p>
+
+</body>
+</html>

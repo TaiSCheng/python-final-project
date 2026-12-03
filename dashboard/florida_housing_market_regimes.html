@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div id="vis"></div>
+  <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300, "stroke": null}, "axis": {"gridColor": "#252538", "labelColor": "#E2E8F0", "labelFontSize": 12, "titleColor": "#C4B5FD"}, "background": "#080B18", "legend": {"labelColor": "#E2E8F0", "orient": "top", "titleColor": "#C4B5FD"}, "title": {"color": "#C4B5FD", "fontSize": 24, "subtitleColor": "#94A3B8"}}, "layer": [{"data": {"name": "data-42990c68f268a11fa16682fcd3437a6f"}, "mark": {"type": "rule", "color": "#94A3B8", "strokeDash": [4, 4]}, "encoding": {"y": {"field": "zero", "type": "quantitative"}}}, {"data": {"name": "data-10912a6cdfc8cd4503e20bab8f29a6fc"}, "mark": {"type": "bar", "cornerRadiusEnd": 4}, "encoding": {"color": {"field": "Metric", "scale": {"domain": ["Home Values", "Rental Prices"], "range": ["#A78BFA", "#2DD4BF"]}, "title": null, "type": "nominal"}, "tooltip": [{"field": "Period", "type": "nominal"}, {"field": "Metric", "type": "nominal"}, {"field": "Annual_Growth", "format": ".2f", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "Period", "sort": ["Pre-COVID", "Pandemic Boom", "Market Cooling"], "title": null, "type": "nominal"}, "xOffset": {"field": "Metric", "type": "nominal"}, "y": {"field": "Annual_Growth", "title": "Annualized Growth (%)", "type": "quantitative"}}}, {"data": {"name": "data-10912a6cdfc8cd4503e20bab8f29a6fc"}, "mark": {"type": "text", "dy": -8, "fontSize": 13}, "encoding": {"color": {"value": "#E2E8F0"}, "text": {"field": "Annual_Growth", "format": ".1f", "type": "quantitative"}, "tooltip": [{"field": "Period", "type": "nominal"}, {"field": "Metric", "type": "nominal"}, {"field": "Annual_Growth", "format": ".2f", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "Period", "sort": ["Pre-COVID", "Pandemic Boom", "Market Cooling"], "title": null, "type": "nominal"}, "xOffset": {"field": "Metric", "type": "nominal"}, "y": {"field": "Annual_Growth", "title": "Annualized Growth (%)", "type": "quantitative"}}}], "height": 420, "title": {"text": "Florida Housing Market Regimes", "subtitle": ["Annualized home value and rental growth", "Pre-COVID vs. Pandemic Boom vs. Market Cooling"]}, "width": 800, "$schema": "https://vega.github.io/schema/vega-lite/v5.20.1.json", "datasets": {"data-42990c68f268a11fa16682fcd3437a6f": [{"zero": 0}], "data-10912a6cdfc8cd4503e20bab8f29a6fc": [{"Period": "Pre-COVID", "Metric": "Home Values", "Annual_Growth": 6.222842359596892}, {"Period": "Pre-COVID", "Metric": "Rental Prices", "Annual_Growth": 4.723992559771828}, {"Period": "Pandemic Boom", "Metric": "Home Values", "Annual_Growth": 16.356606175755893}, {"Period": "Pandemic Boom", "Metric": "Rental Prices", "Annual_Growth": 12.823207986509377}, {"Period": "Market Cooling", "Metric": "Home Values", "Annual_Growth": -1.0157576442899718}, {"Period": "Market Cooling", "Metric": "Rental Prices", "Annual_Growth": 1.436810125794774}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis');
+      vegaEmbed("#vis", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>

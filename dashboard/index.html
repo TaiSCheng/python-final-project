@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Florida Housing Market Dynamics</title>
+
+    <style>
+        body {
+            background: #080B18;
+            color: #E5E7EB;
+            font-family: Arial, sans-serif;
+            margin: 35px;
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: normal;
+            margin-bottom: 10px;
+        }
+
+        .course {
+            color: #C4B5FD;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            color: #A5A2B8;
+            font-size: 15px;
+        }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            padding: 18px 0;
+            margin-top: 25px;
+            border-top: 2px solid #8B5CF6;
+            border-bottom: 1px solid #30334A;
+        }
+
+        nav a {
+            color: #C4B5FD;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        iframe {
+            width: 100%;
+            height: 800px;
+            border: none;
+        }
+
+        footer {
+            border-top: 1px solid #30334A;
+            padding-top: 15px;
+            color: #A5A2B8;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+
+<body>
+
+    <p class="course">
+        UCF / DATA SCIENCE PROGRAMMING / GROUP 06
+    </p>
+
+    <h1>Florida Housing Market Dynamics</h1>
+
+    <p class="subtitle">
+        A pre- and post-pandemic market analysis |
+        2017 - 2026
+    </p>
+
+    <nav>
+        <a href="overview.html" target="visual">Overview</a>
+        <a href="florida_map_explorer.html" target="visual">County Map</a>
+        <a href="florida_housing_dna.html" target="visual">Housing DNA</a>
+        <a href="florida_covid_shockwave.html" target="visual">COVID Shockwave</a>
+        <a href="florida_housing_market_regimes.html" target="visual">Market Regimes</a>
+        <a href="florida_housing_growth_relationships.html" target="visual">Growth Relationships</a>
+    </nav>
+
+    <iframe src="overview.html" name="visual"
+            title="Housing market visualization"></iframe>
+
+    <footer>
+        Tai Cheng, Muhammad Mohsin, Julianna Walas,
+        Jacob Buckner, Ryen Van, Hayden Jose
+
+        <p>
+            University of Central Florida | COP 4248 | Group 6
+        </p>
+
+        Data Source:
+        <a href="https://www.zillow.com/research/data/"
+           style="color: #C4B5FD;">Zillow Research</a>
+        | Python, Altair and Vega-Lite
+    </footer>
+
+</body>
+</html>
